@@ -236,6 +236,11 @@
             color: #f57f17;
         }
 
+        .audit-error-type.zero-account {
+            background: #ffe6e6;
+            color: #c92a2a;
+        }
+
         .audit-error-type.deposit-payment-mismatch {
             background: #ede7f6;
             color: #4527a0;
@@ -2709,6 +2714,29 @@ Export anyway?`);
                             category: 'Blocked Account',
                             errorMessage: `Austin Health EMP Benefit account (033077-243618) must not be used as a payment account`
                         });
+                    }
+
+                    // VALIDATION 12: BSB and/or Account Number made up only of zeros.
+                    // Checked on the raw cell so a numeric 0 is caught as well as "000000".
+                    {
+                        const isAllZeros = (v) => v !== null && v !== undefined && /^0+$/.test(String(v).replace(/[\s.\-]/g, ''));
+                        const bsbZero = isAllZeros(row['BSB']);
+                        const accZero = isAllZeros(row['Account Number']);
+                        if (bsbZero || accZero) {
+                            const which = bsbZero && accZero ? 'BSB and Account Number are' : (bsbZero ? 'BSB is' : 'Account Number is');
+                            this.errors.push({
+                                row: rowNumber,
+                                payrollId: row['Payroll ID'],
+                                firstName: row['First Name'],
+                                lastName: row['Last Name'],
+                                packageItem: packageItem,
+                                field: bsbZero && accZero ? 'Bank Account' : (bsbZero ? 'BSB' : 'Account Number'),
+                                value: `${bankAccountName} (${row['BSB']}-${row['Account Number']})`,
+                                type: 'zero-account',
+                                category: 'Zero Bank Details',
+                                errorMessage: `${which} all zeros`
+                            });
+                        }
                     }
 
                     // VALIDATION 10: Reverse account check. Items on the Austin / PBI allow lists must
