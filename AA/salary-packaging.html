@@ -2718,8 +2718,19 @@ Export anyway?`);
 
                     // VALIDATION 12: BSB and/or Account Number made up only of zeros.
                     // Checked on the raw cell so a numeric 0 is caught as well as "000000".
-                    // Post Tax Contribution lines are exempt: zeros are expected there.
-                    if (packageItem.toLowerCase() !== 'post tax contribution') {
+                    // Exempt: Post Tax Contribution lines, and NL - Finance deposit lines
+                    // (Deposit Amount > 0 with no Fortnightly Amount payment).
+                    const zeroExempt = (() => {
+                        const item = packageItem.toLowerCase();
+                        if (item === 'post tax contribution') return true;
+                        if (item === 'nl - finance' || item === 'nl \u2013 finance') {
+                            const h = parseFloat(row['Fortnightly Amount']);
+                            const i = parseFloat(row['Deposit Amount']);
+                            return (!isNaN(i) && i > 0) && !(!isNaN(h) && h > 0);
+                        }
+                        return false;
+                    })();
+                    if (!zeroExempt) {
                         const isAllZeros = (v) => v !== null && v !== undefined && /^0+$/.test(String(v).replace(/[\s.\-]/g, ''));
                         const bsbZero = isAllZeros(row['BSB']);
                         const accZero = isAllZeros(row['Account Number']);
