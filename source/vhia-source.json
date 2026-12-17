@@ -1,6 +1,6 @@
 {
                 "metadata": {
-                    "version": "2.0", "lastUpdated":"2025-12-01", "totalCodes":2179, "totalDateRanges":33, "sourceFile":"ratesv2.csv", "generatedBy":"migrate-csv-to-json.py"
+                    "version": "2.0", "lastUpdated":"2025-12-01", "totalCodes":2069, "totalDateRanges":33, "sourceFile":"ratesv2.csv", "generatedBy":"migrate-csv-to-json.py"
                 }
 
                 ,
@@ -44353,17 +44353,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM34": {
 
             "description":"HM34 - Specialist Yr 2",
@@ -44414,17 +44404,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM35": {
 
             "description":"HM35 - Specialist Yr 3",
@@ -44475,17 +44455,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM36": {
 
             "description":"HM36 - Specialist Yr 4",
@@ -44536,17 +44506,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM37": {
 
             "description":"HM37 - Specialist Yr 5",
@@ -44597,17 +44557,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM38": {
 
             "description":"HM38 - Specialist Yr 6",
@@ -44658,17 +44608,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM39": {
 
             "description":"HM39 - Specialist Yr 7",
@@ -44719,17 +44659,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM40": {
 
             "description":"HM40 - Specialist Yr 8",
@@ -44780,17 +44710,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM41": {
 
             "description":"HM41 - Specialist Yr 9",
@@ -44841,17 +44761,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM42": {
 
             "description":"HM42 - Exec Specialist B/R",
@@ -44902,17 +44812,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HM43": {
 
             "description":"HM43 - Exec Specialist T/R",
@@ -44963,17 +44863,7 @@
         ]
         }
 
-        ,
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        ,
         "HN15": {
 
             "description":"HN15 - Specialist Yr 1",
